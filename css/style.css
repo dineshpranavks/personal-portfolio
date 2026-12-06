@@ -968,73 +968,125 @@ html.light .icon-moon {
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 2.5rem;
+  gap: 2rem;
 }
 
 .project-card {
+  position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  padding: 2rem;
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.55),
+              inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease,
+              background 0.35s ease;
 }
 
-.project-image-container {
-  position: relative;
-  aspect-ratio: 16/10;
-  width: 100%;
-  overflow: hidden;
-  border-bottom: 1px solid var(--border-color);
+html.light .project-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.55));
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 20px 40px -18px rgba(15, 23, 42, 0.12),
+              inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-.project-thumbnail {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.project-card:hover .project-thumbnail {
-  transform: scale(1.05);
-}
-
-.project-overlay {
+.project-card::before {
+  content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(28, 19, 14, 0.75);
-  backdrop-filter: blur(4px);
+  top: -60px;
+  right: -60px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, hsla(var(--primary-hue), var(--primary-sat), var(--primary-light), 0.22) 0%, transparent 70%);
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025));
+  border-color: hsla(var(--primary-hue), var(--primary-sat), var(--primary-light), 0.4);
+  box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.6),
+              0 0 30px -8px hsla(var(--primary-hue), var(--primary-sat), var(--primary-light), 0.28),
+              inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+html.light .project-card:hover {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.7));
+  border-color: hsla(var(--primary-hue), var(--primary-sat), var(--primary-light), 0.45);
+  box-shadow: 0 25px 50px -15px rgba(15, 23, 42, 0.16),
+              0 0 28px -8px hsla(var(--primary-hue), var(--primary-sat), var(--primary-light), 0.22),
+              inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.project-card:hover::before {
+  opacity: 0.95;
+  transform: scale(1.15);
+}
+
+.project-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.project-icon-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  z-index: 5;
+  background: linear-gradient(135deg, hsla(var(--primary-hue), var(--primary-sat), var(--primary-light), 0.2), hsla(var(--secondary-hue), var(--secondary-sat), var(--secondary-light), 0.08));
+  border: 1px solid hsla(var(--primary-hue), var(--primary-sat), var(--primary-light), 0.3);
+  color: var(--primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.project-image-container:hover .project-overlay {
-  opacity: 1;
+.project-card:hover .project-icon-badge {
+  transform: scale(1.06) rotate(-3deg);
+  box-shadow: 0 8px 20px -6px hsla(var(--primary-hue), var(--primary-sat), var(--primary-light), 0.45);
 }
 
 .project-info {
-  padding: 2rem;
+  padding: 0;
   flex-grow: 1;
   display: flex;
   flex-direction: column;
+  position: relative;
+  z-index: 1;
 }
 
 .project-tag {
   color: var(--primary);
-  font-size: 0.8rem;
+  background: rgba(249, 115, 22, 0.1);
+  border: 1px solid rgba(249, 115, 22, 0.22);
+  padding: 0.3rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 0.5rem;
+  letter-spacing: 0.8px;
+  display: inline-block;
+  width: fit-content;
 }
 
 .project-info h3 {
   font-family: var(--font-heading);
-  font-size: 1.4rem;
+  font-size: 1.45rem;
   font-weight: 700;
   margin-bottom: 0.75rem;
 }
@@ -1043,7 +1095,7 @@ html.light .icon-moon {
   color: var(--text-muted);
   font-size: 0.95rem;
   margin-bottom: 1.5rem;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .project-skills {
@@ -1054,13 +1106,61 @@ html.light .icon-moon {
 }
 
 .project-skills span {
-  background: rgba(249, 115, 22, 0.08);
-  color: var(--primary);
-  border: 1px solid rgba(249, 115, 22, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(8px);
   font-size: 0.8rem;
   font-weight: 600;
-  padding: 0.25rem 0.75rem;
-  border-radius: 6px;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+}
+
+html.light .project-skills span {
+  background: rgba(249, 115, 22, 0.08);
+  color: var(--primary);
+  border-color: rgba(249, 115, 22, 0.18);
+}
+
+.project-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-color);
+  position: relative;
+  z-index: 1;
+}
+
+.project-card-footer .open-modal-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.project-repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  transition: var(--transition-smooth);
+}
+
+.project-repo-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+.project-repo-link:hover {
+  color: var(--primary);
+  background: rgba(249, 115, 22, 0.08);
+  border-color: rgba(249, 115, 22, 0.2);
 }
 
 /* ==========================================================================
@@ -1249,6 +1349,20 @@ html.light .form-group input, html.light .form-group textarea {
 
 .form-group.invalid .error-msg {
   display: block;
+}
+
+.form-submit-error {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  margin-bottom: 1.25rem;
+}
+
+html.light .form-submit-error {
+  color: #dc2626;
 }
 
 /* Spinner and success states */

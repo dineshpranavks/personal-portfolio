@@ -298,7 +298,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeModalBtn = document.getElementById('modal-close');
   
   // Elements inside Modal to render
-  const modalImg = document.getElementById('modal-project-img');
   const modalTag = document.getElementById('modal-project-tag');
   const modalTitle = document.getElementById('modal-project-title');
   const modalDesc = document.getElementById('modal-project-desc');
@@ -313,8 +312,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!data) return;
 
     // Fill Modal Information
-    modalImg.src = data.img;
-    modalImg.alt = `${data.title} Screen Capture`;
     modalTag.textContent = data.category;
     modalTitle.textContent = data.title;
     modalDesc.innerHTML = `<p>${data.desc}</p>`;
@@ -357,7 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   openModalBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
-      const projectId = e.target.getAttribute('data-project');
+      const projectId = e.currentTarget.getAttribute('data-project');
       openProjectModal(projectId);
     });
   });
@@ -379,10 +376,12 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ==========================================================================
-     CONTACT FORM REAL-TIME VALIDATION & SIMULATED SUBMISSION
+     CONTACT FORM REAL-TIME VALIDATION & EMAIL SUBMISSION (FORMSUBMIT)
      ========================================================================== */
+  const CONTACT_EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/dineshpranav.ks@gmail.com';
   const contactForm = document.getElementById('portfolio-contact-form');
   const formSuccessBox = document.getElementById('form-success-box');
+  const formSubmitError = document.getElementById('form-submit-error');
   const resetFormBtn = document.getElementById('reset-form-btn');
   const submitBtn = document.getElementById('form-submit-btn');
   const submitText = submitBtn.querySelector('span');
@@ -425,9 +424,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  contactForm.addEventListener('submit', (e) => {
+  contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     let isFormValid = true;
+    formSubmitError.classList.add('hidden');
+    formSubmitError.textContent = '';
 
     // Validate all fields
     Object.keys(fields).forEach(key => {
@@ -441,26 +442,66 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    if (isFormValid) {
-      // Simulate form submission process
-      submitBtn.disabled = true;
-      submitText.textContent = "Sending Message...";
-      submitIcon.classList.add('hidden');
-      submitSpinner.classList.remove('hidden');
+    if (!isFormValid) return;
 
-      setTimeout(() => {
-        // Transition to Success box display
-        contactForm.classList.add('hidden');
-        formSuccessBox.classList.remove('hidden');
+    const nameVal = fields.name.input.value.trim();
+    const emailVal = fields.email.input.value.trim();
+    const subjectVal = fields.subject.input.value.trim();
+    const messageVal = fields.message.input.value.trim();
 
-        // Reset submit button state
-        submitBtn.disabled = false;
-        submitText.textContent = "Submit Message";
-        submitIcon.classList.remove('hidden');
-        submitSpinner.classList.add('hidden');
+    submitBtn.disabled = true;
+    submitText.textContent = "Sending Message...";
+    submitIcon.classList.add('hidden');
+    submitSpinner.classList.remove('hidden');
 
-        contactForm.reset();
-      }, 1600); // Simulated delay
+    try {
+      const formData = new FormData();
+      formData.append('name', nameVal);
+      formData.append('email', emailVal);
+      formData.append('subject', subjectVal);
+      formData.append('message', messageVal);
+      formData.append('_subject', `Portfolio Contact: ${subjectVal}`);
+      formData.append('_replyto', emailVal);
+      formData.append('_template', 'table');
+      formData.append('_captcha', 'false');
+
+      const response = await fetch(CONTACT_EMAIL_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json'
+        },
+        body: formData
+      });
+
+      const rawText = await response.text();
+      let result = {};
+      try {
+        result = JSON.parse(rawText);
+      } catch {
+        // Response was not JSON (e.g. HTML error or redirect page)
+      }
+
+      if (!response.ok || (result.success !== 'true' && result.success !== true)) {
+        throw new Error(result.message || `Server responded with status ${response.status}`);
+      }
+
+      contactForm.classList.add('hidden');
+      formSuccessBox.classList.remove('hidden');
+      contactForm.reset();
+    } catch (err) {
+      console.error('Contact form submission error:', err);
+      const mailtoHref = `mailto:dineshpranav.ks@gmail.com?subject=${encodeURIComponent(subjectVal)}&body=${encodeURIComponent(`Name: ${nameVal}\nEmail: ${emailVal}\n\n${messageVal}`)}`;
+      const reason = window.location.protocol === 'file:'
+        ? 'Please open the site via a local server (e.g., Live Server) or hosted URL to send emails.'
+        : (err.message || 'Could not send your message right now.');
+
+      formSubmitError.innerHTML = `${reason} <a href="${mailtoHref}" style="text-decoration: underline; font-weight: 600;">Click here to send via your email app</a>.`;
+      formSubmitError.classList.remove('hidden');
+    } finally {
+      submitBtn.disabled = false;
+      submitText.textContent = "Submit Message";
+      submitIcon.classList.remove('hidden');
+      submitSpinner.classList.add('hidden');
     }
   });
 

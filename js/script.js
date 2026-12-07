@@ -13,69 +13,69 @@ document.addEventListener('DOMContentLoaded', () => {
   const PROJECTS_DATABASE = {
     project1: {
       title: "LittleLink",
-      category: "Frontend",
-      tag: "Frontend",
-      img: "assets/project1.png",
-      date: "2024",
-      desc: "LittleLink is a lightweight, self-hosted link-in-bio page builder — a clean and minimal alternative to Linktree. It lets you aggregate all your social media profiles, websites, and links into one beautiful, shareable page that you fully own and control.",
+      category: "Backend",
+      tag: "Backend",
+      date: "2026",
+      desc: "LittleLink is a production-grade URL Shortener REST API service built with Spring Boot. It provides cryptographically secure Base62 link shortening, custom vanity aliases, HTTP 302 redirection, link expiration controls, and concurrency-safe click analytics with full audit logging.",
+      
       features: [
-        "Single-page link aggregator with clean, minimal design aesthetic.",
-        "Fully self-hosted — no third-party dependency or vendor lock-in.",
-        "Easily customizable with simple HTML/CSS — no framework overhead.",
-        "Responsive layout that works seamlessly across all screen sizes."
+        "Cryptographically secure 7-character Base62 code generation with automatic collision handling, custom vanity aliases, and reserved-route protection.",
+        "Real-time click analytics and audit logging capturing timestamps, client IP (X-Forwarded-For), User-Agent, and Referer via atomic database updates.",
+        "Full link lifecycle management including configurable TTL/expiration timestamps (410 Gone), soft deactivation, pagination, and cascading deletion.",
+        "Automated 38-test JUnit & MockMvc suite backed by a GitHub Actions CI pipeline for continuous build, test, and JAR packaging."
       ],
-      skills: ["HTML5", "CSS3", "JavaScript"],
+      skills: ["Java 21", "Spring Boot 4", "Spring Data JPA",  "H2 Database", "Maven", "GitHub Actions"],
       liveLink: "https://github.com/dineshpranavks/LittleLink",
       codeLink: "https://github.com/dineshpranavks/LittleLink"
     },
     project2: {
       title: "Movie Ticket Booking System",
-      category: "Full-Stack",
-      tag: "Fullstack",
-      img: "assets/project2.png",
-      date: "2024",
-      desc: "A full-featured movie ticket booking system built in Java with a rich GUI. The app allows users to browse movies, select showtimes, pick seats on an interactive seat map, and complete bookings — all backed by a MySQL database for persistent storage and booking management.",
+      category: "Console",
+      tag: "Console",
+      date: "2026",
+      desc: "A console-based movie ticket booking application that streamlines cinema management and ticket reservations. Users can browse and filter movies, view live seat layouts, book tickets with tiered pricing, and leave verified reviews — all powered by a modular Java MVC and Service-Repository architecture.",
       features: [
-        "Interactive seat selection map with real-time availability updates.",
-        "Movie browsing with show scheduling and time slot management.",
-        "Complete booking workflow with confirmation and ticket generation.",
-        "MySQL-backed persistent storage for movies, shows, and bookings."
+        "Interactive seat selection map with synchronized concurrency control to prevent double-booking.",
+        "End-to-end booking flow featuring tiered seat pricing, payment handling, digital ticket generation, and cancellation refunds.",
+        "Role-based workflows for admins (movies, theatres, screens, showtimes) and users (search, filtering, booking history, ratings & reviews).",
+        "Clean MVC & Service-Repository architecture with Maven build automation and JUnit 5 unit tests for CI."
       ],
-      skills: ["Java", "Java Swing", "MySQL", "JDBC"],
+      skills: ["Java 21", "Maven", "JUnit", "MVC Architecture"],
       liveLink: "https://github.com/dineshpranavks/Movie_Ticket_booking_System",
       codeLink: "https://github.com/dineshpranavks/Movie_Ticket_booking_System"
     },
     project3: {
-      title: "ProMe — Portfolio Generator",
+      title: "Poltergeist",
       category: "Full-Stack",
       tag: "Fullstack",
-      img: "assets/project3.png",
-      date: "2024",
-      desc: "ProMe is a dynamic developer portfolio generator that empowers users to build and deploy a professional portfolio site without writing code. Users can customize themes, add project showcases, skills, and social links — all stored and served through a full-stack architecture.",
+      date: "2026",
+      desc: "Poltergeist is an autonomous WhatsApp CRM and deal-pipeline engine built for small businesses. It ingests Meta WhatsApp Cloud API webhooks through Upstash Redis Streams, extracts structured deal stages, amounts, and reply drafts with Gemini AI, and updates a live-polling Kanban dashboard backed by Neon PostgreSQL and pgvector.",
       features: [
-        "No-code portfolio builder with live preview and multiple themes.",
-        "Dynamic sections for projects, skills, experience, and contact info.",
-        "Full-stack architecture with React frontend and Node.js/MongoDB backend.",
-        "Shareable public portfolio URL for each user profile."
+        "Idempotent Meta WhatsApp webhook ingestion with HMAC-SHA256 verification and post-commit Redis Stream queuing.",
+        "Autonomous Gemini AI extraction (ChatAnalysisResult) with confidence-gated deal mutations and an immutable audit trail.",
+        "Natural-language semantic search across customer conversations powered by 768-dimensional pgvector embeddings.",
+        "Live-polling HTMX + Thymeleaf Kanban board with a 24-hour WhatsApp SLA watcher, Human-in-the-Loop reply approval, and a built-in Live WhatsApp Simulator."
       ],
-      skills: ["React", "Node.js", "MongoDB", "Express", "CSS3"],
-      liveLink: "https://github.com/dineshpranavks/ProMe",
-      codeLink: "https://github.com/dineshpranavks/ProMe"
+      skills: ["Spring Boot 4", "Spring AI", "Neon PostgreSQL", "pgvector", "Upstash Redis", "Thymeleaf", "HTMX", "Docker"],
+      liveLink: "https://github.com/dineshpranavks/Poltergeist",
+      codeLink: "https://github.com/dineshpranavks/Poltergeist"
     },
     project4: {
-      title: "Project Management App",
+      title: "Project Collaboration and Management Platform",
       category: "Full-Stack",
       tag: "Fullstack",
       img: "assets/project4.png",
       date: "2024",
-      desc: "A collaborative project management web application built with Spring Boot and React. It features Kanban-style task boards, team member assignments, deadline tracking, and progress dashboards — designed to help development teams plan and execute projects efficiently.",
+      desc: "It is an AI-powered project management and team collaboration platform designed for academic institutions and software development teams. It provides a centralized workspace for managing projects, coordinating team activities, sharing resources, and monitoring project progress. The platform integrates real-time communication, task management, faculty monitoring, and AI-powered analysis to simplify collaborative project development.",
       features: [
-        "Kanban-style task boards with drag-and-drop task management.",
-        "Team member assignment and role-based access control.",
-        "Deadline tracking with status indicators and progress dashboards.",
-        "RESTful Spring Boot backend with MySQL for robust data persistence."
+        "Centralized Team Collaboration: Dedicated project workspaces with real-time discussions, announcements, notifications, and resource sharing.",
+        "AI-Powered Progress Analysis: Gemini AI analyzes project activities and code contributions to generate automated weekly progress summaries and insights.",
+        "Integrated Code Workspace: Provides quick access to VS Code Web, GitHub, Microsoft Word Online, and PowerPoint Online for coding, version control, and documentation.",
+        "Faculty Monitoring & Evaluation: Enables faculty members to monitor team activities, review weekly submissions, provide feedback, and evaluate project progress.",
+        "Real-Time Notifications: Instant notifications for messages, mentions, task assignments, announcements, and important project updates",
+        "Secure Role-Based Access: Authentication and permission management for students, team leaders, and faculty members."
       ],
-      skills: ["Spring Boot", "React", "MySQL", "REST API", "Java"],
+      skills: ["React.js", "Node.js", "Express.js", "MongoDB", "Firebase", "Tailwind CSS", "Gemini AI", "GitHub API"],
       liveLink: "https://github.com/dineshpranavks/project_management",
       codeLink: "https://github.com/dineshpranavks/project_management"
     }
@@ -484,6 +484,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const formSubmitError = document.getElementById('form-submit-error');
   const resetFormBtn = document.getElementById('reset-form-btn');
   const submitBtn = document.getElementById('form-submit-btn');
+
+  if (contactForm && submitBtn) {
   const submitText = submitBtn.querySelector('span');
   const submitIcon = submitBtn.querySelector('.icon-send');
   const submitSpinner = submitBtn.querySelector('.form-spinner');
@@ -576,10 +578,11 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Success Reset Action
-  resetFormBtn.addEventListener('click', () => {
+  resetFormBtn?.addEventListener('click', () => {
     formSuccessBox.classList.add('hidden');
     contactForm.classList.remove('hidden');
   });
+  }
 
   /* ==========================================================================
      BACK TO TOP & FOOTER

@@ -376,9 +376,109 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ==========================================================================
-     CONTACT FORM REAL-TIME VALIDATION & EMAIL SUBMISSION (FORMSUBMIT)
+     RESUME PREVIEW MODAL SYSTEM
      ========================================================================== */
-  const CONTACT_EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/dineshpranav.ks@gmail.com';
+  const RESUME_CONFIG = {
+    filePath: 'assets/Dinesh_Pranav_Resume.pdf',
+    downloadName: 'Dinesh_Pranav_Resume.pdf'
+  };
+
+  const resumeTriggerBtn = document.getElementById('download-resume-btn');
+  const resumeModal = document.getElementById('resume-modal');
+  const resumeCloseBtn = document.getElementById('resume-modal-close');
+  const resumeDownloadLink = document.getElementById('resume-download-link');
+  const resumePrintBtn = document.getElementById('resume-print-btn');
+  const resumePdfFrame = document.getElementById('resume-pdf-frame');
+
+  if (resumeTriggerBtn && resumeModal && resumePdfFrame) {
+    let lastFocusedElement = null;
+    let previousBodyOverflow = '';
+
+    // Apply configurable resume path in one place
+    resumeTriggerBtn.setAttribute('href', RESUME_CONFIG.filePath);
+    if (resumeDownloadLink) {
+      resumeDownloadLink.setAttribute('href', RESUME_CONFIG.filePath);
+      resumeDownloadLink.setAttribute('download', RESUME_CONFIG.downloadName);
+    }
+
+    const handleResumeKeydown = (e) => {
+      if (e.key === 'Escape' && resumeModal.classList.contains('open')) {
+        closeResumeModal();
+      }
+    };
+
+    const openResumeModal = () => {
+      lastFocusedElement = document.activeElement;
+      previousBodyOverflow = document.body.style.overflow;
+
+      if (!resumePdfFrame.getAttribute('src')) {
+        resumePdfFrame.setAttribute('src', RESUME_CONFIG.filePath);
+      }
+
+      resumeModal.classList.add('open');
+      resumeModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+
+      document.addEventListener('keydown', handleResumeKeydown);
+      setTimeout(() => resumeCloseBtn?.focus(), 100);
+    };
+
+    const closeResumeModal = () => {
+      resumeModal.classList.remove('open');
+      resumeModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = previousBodyOverflow;
+
+      document.removeEventListener('keydown', handleResumeKeydown);
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+      }
+    };
+
+    resumeTriggerBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openResumeModal();
+    });
+
+    resumeCloseBtn?.addEventListener('click', closeResumeModal);
+
+    resumeModal.addEventListener('click', (e) => {
+      if (e.target === resumeModal) {
+        closeResumeModal();
+      }
+    });
+
+    resumePrintBtn?.addEventListener('click', () => {
+      try {
+        if (resumePdfFrame.contentWindow) {
+          resumePdfFrame.contentWindow.focus();
+          resumePdfFrame.contentWindow.print();
+          return;
+        }
+      } catch (err) {
+        // Fallback if browser restricts iframe printing
+      }
+      const printWindow = window.open(RESUME_CONFIG.filePath, '_blank', 'noopener,noreferrer');
+      if (printWindow) {
+        printWindow.addEventListener('load', () => {
+          printWindow.print();
+        }, { once: true });
+      }
+    });
+  }
+
+  /* ==========================================================================
+     CONTACT FORM REAL-TIME VALIDATION & EMAIL SUBMISSION (EMAILJS)
+     ========================================================================== */
+  const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY';
+  const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';
+  const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+
+  if (typeof emailjs !== 'undefined') {
+    emailjs.init({
+      publicKey: EMAILJS_PUBLIC_KEY
+    });
+  }
+
   const contactForm = document.getElementById('portfolio-contact-form');
   const formSuccessBox = document.getElementById('form-success-box');
   const formSubmitError = document.getElementById('form-submit-error');
@@ -444,58 +544,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!isFormValid) return;
 
-    const nameVal = fields.name.input.value.trim();
-    const emailVal = fields.email.input.value.trim();
-    const subjectVal = fields.subject.input.value.trim();
-    const messageVal = fields.message.input.value.trim();
-
     submitBtn.disabled = true;
     submitText.textContent = "Sending Message...";
     submitIcon.classList.add('hidden');
     submitSpinner.classList.remove('hidden');
 
     try {
-      const formData = new FormData();
-      formData.append('name', nameVal);
-      formData.append('email', emailVal);
-      formData.append('subject', subjectVal);
-      formData.append('message', messageVal);
-      formData.append('_subject', `Portfolio Contact: ${subjectVal}`);
-      formData.append('_replyto', emailVal);
-      formData.append('_template', 'table');
-      formData.append('_captcha', 'false');
-
-      const response = await fetch(CONTACT_EMAIL_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Accept': 'application/json'
-        },
-        body: formData
-      });
-
-      const rawText = await response.text();
-      let result = {};
-      try {
-        result = JSON.parse(rawText);
-      } catch {
-        // Response was not JSON (e.g. HTML error or redirect page)
+      if (typeof emailjs === 'undefined') {
+        throw new Error('EmailJS SDK failed to load.');
       }
 
-      if (!response.ok || (result.success !== 'true' && result.success !== true)) {
-        throw new Error(result.message || `Server responded with status ${response.status}`);
-      }
+      await emailjs.sendForm(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        contactForm
+      );
 
       contactForm.classList.add('hidden');
       formSuccessBox.classList.remove('hidden');
       contactForm.reset();
     } catch (err) {
-      console.error('Contact form submission error:', err);
-      const mailtoHref = `mailto:dineshpranav.ks@gmail.com?subject=${encodeURIComponent(subjectVal)}&body=${encodeURIComponent(`Name: ${nameVal}\nEmail: ${emailVal}\n\n${messageVal}`)}`;
-      const reason = window.location.protocol === 'file:'
-        ? 'Please open the site via a local server (e.g., Live Server) or hosted URL to send emails.'
-        : (err.message || 'Could not send your message right now.');
-
-      formSubmitError.innerHTML = `${reason} <a href="${mailtoHref}" style="text-decoration: underline; font-weight: 600;">Click here to send via your email app</a>.`;
+      console.error('EmailJS error:', err);
+      formSubmitError.textContent = err?.text || err?.message || 'Failed to send message. Try again.';
       formSubmitError.classList.remove('hidden');
     } finally {
       submitBtn.disabled = false;

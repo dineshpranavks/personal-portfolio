@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
@@ -26,6 +26,9 @@
   
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Email CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   
   <!-- Custom Portfolio Logic Script -->
   <script src="js/script.js" defer></script>
@@ -118,8 +121,8 @@ I work with Java, Spring Boot, SQL, Cloud Computing in AWS, Microservices, and I
               <span>Let's Connect</span>
               <i data-lucide="mail"></i>
             </a>
-            <a href="assets/Dinesh_Pranav_Resume.pdf" class="btn btn-primary" id="download-resume-btn" download>
-                <span>Download Resume</span>
+            <a href="assets/Dinesh_Pranav_Resume.pdf" class="btn btn-primary" id="download-resume-btn" role="button" aria-haspopup="dialog" aria-controls="resume-modal">
+                <span>View Resume</span>
                 <i data-lucide="download"></i>
             </a>
           </div>
@@ -667,6 +670,34 @@ I work with Java, Spring Boot, SQL, Cloud Computing in AWS, Microservices, and I
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal overlay dialog for Resume preview -->
+  <div id="resume-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+    <div class="modal-card glass-panel resume-modal-card">
+      <div class="resume-modal-toolbar">
+        <div class="resume-modal-heading">
+          <span class="resume-toolbar-icon" aria-hidden="true"><i data-lucide="file-text"></i></span>
+          <h3 id="resume-modal-title">Resume Preview</h3>
+        </div>
+        <div class="resume-toolbar-actions">
+          <a href="assets/Dinesh_Pranav_Resume.pdf" download="Dinesh_Pranav_Resume.pdf" class="btn btn-primary btn-sm" id="resume-download-link">
+            <i data-lucide="download"></i>
+            <span>Download Resume</span>
+          </a>
+          <button type="button" class="btn btn-secondary btn-sm" id="resume-print-btn">
+            <i data-lucide="printer"></i>
+            <span>Print Resume</span>
+          </button>
+          <button type="button" class="modal-close-btn resume-close-btn" id="resume-modal-close" aria-label="Close Resume Preview">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+      </div>
+      <div class="resume-viewer-container">
+        <iframe id="resume-pdf-frame" class="resume-pdf-frame" title="Resume PDF Preview"></iframe>
       </div>
     </div>
   </div>

@@ -1933,3 +1933,135 @@ html.light .form-submit-error {
               0 0 14px 2px rgba(249, 115, 22, 0.18);
   color: #fdba74;
 }
+
+/* ==========================================================================
+   RESUME PREVIEW MODAL
+   ========================================================================== */
+.resume-modal-card {
+  max-width: 1000px;
+  height: 88vh;
+  max-height: 88vh;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.resume-modal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  flex-shrink: 0;
+}
+
+.resume-modal-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.resume-toolbar-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(249, 115, 22, 0.12);
+  border: 1px solid rgba(249, 115, 22, 0.25);
+  color: var(--primary);
+}
+
+.resume-toolbar-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.resume-modal-heading h3 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.resume-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.resume-toolbar-actions .btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.resume-close-btn {
+  position: static;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.resume-viewer-container {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+html.light .resume-viewer-container {
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.resume-pdf-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+@media (max-width: 1024px) {
+  .resume-modal-card {
+    max-width: 94vw;
+    height: 90vh;
+    max-height: 90vh;
+  }
+}
+
+@media (max-width: 768px) {
+  #resume-modal {
+    padding: 0.5rem;
+  }
+
+  .resume-modal-card {
+    max-width: 96vw;
+    height: 94vh;
+    max-height: 94vh;
+    border-radius: 16px;
+  }
+
+  .resume-modal-toolbar {
+    padding: 0.75rem 1rem;
+    flex-wrap: wrap;
+  }
+
+  .resume-modal-heading h3 {
+    font-size: 1rem;
+  }
+
+  .resume-toolbar-actions {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+
+  .resume-toolbar-actions .btn-sm {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.8rem;
+  }
+}
